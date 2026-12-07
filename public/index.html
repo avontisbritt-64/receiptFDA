@@ -4,10 +4,147 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Receipt Recall Checker</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-    <main>
-        <h1>Receipt Recall Checker</h1>
+    <main class="app-container">
+
+        <header class="app-header">
+
+            <button id="home-button" hidden aria-label="Back to Home">←</button>
+            <h1>Home</h1>
+
+        </header>
+
+        <nav class="navigation">
+
+        </nav>
+
+        <!-- Home section -->
+
+        <section id="home-screen">
+
+            <section class="welcome-section">
+                <h2>Welcome User</h2>
+                <button id="scan-button">
+                    Scan Receipt
+                </button>
+
+            </section>
+
+            <section class="history-section">
+
+                <div class="history-card">
+
+                    <h2 class="card-title">Recent History</h2>
+
+                    <div class="history-list">
+
+                        <p>No recent scans.</p>
+
+                        <!--
+                        <div class="history-entry">
+                            <span>10/29</span>
+                            <span><strong>Target</strong></span>
+                            <span>5 items</span>
+                            <span>1 alert</span>
+                        </div>
+
+                        <div class="history-entry">
+                            <span>10/22</span>
+                            <span><strong>Walmart</strong></span>
+                            <span>3 items</span>
+                            <span>0 alerts</span>
+                        </div>
+
+                        <div class="history-entry">
+                            <span>10/15</span>
+                            <span><strong>Walmart</strong></span>
+                            <span>10 items</span>
+                            <span>2 alerts</span>
+                        </div>
+
+                        <div class="history-entry">
+                            <span>10/8</span>
+                            <span><strong>Aldi</strong></span>
+                            <span>6 items</span>
+                            <span>0 alerts</span>
+                        </div>
+
+                        <div class="history-entry">
+                            <span>10/1</span>
+                            <span><strong>Target</strong></span>
+                            <span>4 items</span>
+                            <span>0 alerts</span>
+                        </div>
+                            -->
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="alerts-section">
+
+                <div class="alerts-card">
+
+                    <h2 class="card-title">Recent Alerts</h2>
+
+                    <div class="alert-entry">
+                        <span>10/28</span>
+                        <span><strong>Velveeta Cheese:</strong> E. Coli, Dispose</span>
+                    </div>
+
+                    <div class="alert-entry">
+                        <span><strong>...</strong></span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- Scanner section -->
+
+        <section id="scanner-screen" hidden>
+
+            <form id="receipt-form">
+
+                <div class="scanner-frame">
+
+                    <h2>Scan Your Receipt</h2>
+
+                    <p>Upload a picture of your receipt to check for recalls.</p>
+
+                    <div class="upload-area">
+                        <label for="receipt-input">Choose Receipt Image</label>
+                        <input type="file"
+                               id="receipt-input"
+                               name="receipt"
+                               accept="image/*"
+                               required>
+                    </div>
+
+                    <div class="state-selection">
+                        <label for="state-select">Select State:</label>
+                        <select id="state-select" name="state">
+                            <option value="">All States (No Filter)</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="scan-submit-button">Check for Recalls</button>
+
+            </form>
+
+            <section id="results" aria-live="polite"></section>
+
+        </section>
+
+        <!-- <section id="scanner-screen" hidden>
 
         <form id="receipt-form">
             <div>
@@ -26,6 +163,29 @@
         </form>
 
         <section id="results" aria-live="polite"></section>
+
+    </section> -->
+
+
+        <section id="review-screen" hidden>
+
+            <div class="review-card">
+                <h2>Identified Items</h2>
+                <div id="identified-items"></div>
+            </div>
+
+            <div class="review-card">
+                <h2>Matched Recalls</h2>
+                <div id="matched-recalls"></div>
+            </div>
+
+            <button type="button" id="back-to-home-button">
+                Back to Home
+            </button>
+
+        </section>
+
+
     </main>
 
     <script type="module" src="./app.js"></script>
